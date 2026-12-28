@@ -18,7 +18,7 @@ export const cv = {
     { name: 'EMGine', url: 'https://github.com/JFrusher/EMGine', about: 'Live muscle-signal processing that drives a prosthetic hand. Python, PyQt6.' },
     { name: 'PBPK-ABM tumour model', url: 'https://github.com/JFrusher/PBPK-ABM-thesis', about: 'Drug transport through the body joined to an agent-based tumour. C++, MATLAB.' },
     { name: 'Knotwork', url: 'https://knotwork.frusher.co.uk', about: 'Free, open source wedding planner. TypeScript, Next.js, Supabase.' },
-    { name: 'Port Skylines', url: 'https://jfrusher.github.io/PortSkylines/', about: 'Container port simulation game. Godot 4.' },
+    { name: 'Port Skylines', url: 'https://github.com/JFrusher/PortSkylines', about: 'Container port simulation game. Godot 4.' },
     { name: 'Threadline', url: 'https://github.com/JFrusher/Threadline', about: 'Quality management as code for medical device software. Python.' },
     { name: 'CathSim', url: 'https://github.com/JFrusher/CathSim', about: 'Catheter trainer built on an elastic rod solver. Python.' },
   ],
