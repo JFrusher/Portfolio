@@ -1,0 +1,32 @@
+@import '@fontsource/stardos-stencil/latin-700.css';
+
+#satchel {
+  --bg: #bfdcf0;
+  --ink: #1c2a57;
+  --line: #d3202e;
+  --airmail: repeating-linear-gradient(-55deg, #d3202e 0 22px, #fff 22px 44px, #1c4fa0 44px 66px, #fff 66px 88px);
+  background: var(--airmail) top / 100% 20px no-repeat, var(--airmail) bottom / 100% 20px no-repeat, var(--bg);
+}
+#satchel h2 { font: 700 clamp(64px, 11vw, 150px) / 0.85 'Stardos Stencil', serif; }
+#satchel .words { display: grid; gap: 18px; justify-items: start; }
+#mail { aspect-ratio: 520 / 760; cursor: pointer; }
+.desk { display: grid; gap: 14px; justify-items: start; }
+
+@media (min-width: 860px) {
+  /* The map gets the full width here, so the words sit above it. */
+  #satchel .in { grid-template-columns: 1fr; }
+  #satchel .txt { max-width: none; grid-template-columns: auto minmax(0, 34rem); justify-content: space-between; align-items: end; column-gap: 48px; }
+  #satchel .play { max-width: none; }
+  #mail { aspect-ratio: 1200 / 520; }
+  .desk { grid-template-columns: auto 1fr; gap: 24px; align-items: center; }
+  .desk .say { min-height: 0; }
+}
+
+/* A postcard: picture side, writing side. */
+#satchel .real { background: #fffdf6; padding: clamp(16px, 2.4vw, 30px); box-shadow: 0 10px 30px #1c2a5740; display: grid; gap: 28px; }
+#satchel .real h3 { font-family: 'Stardos Stencil', serif; }
+@media (min-width: 860px) {
+  #satchel .real { grid-template-columns: 7fr 5fr; gap: 0; align-items: center; rotate: -1.2deg; }
+  #satchel .real figure { padding-right: 30px; }
+  #satchel .story { border-left: 2px solid #1c2a5755; padding: 12px 0 12px 30px; }
+}

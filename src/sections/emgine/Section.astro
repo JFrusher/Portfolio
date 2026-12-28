@@ -1,0 +1,32 @@
+---
+import './style.css';
+import Real from '../../shared/Real.astro';
+---
+<section id="emgine" data-thread>
+  <div class="in">
+    <div class="txt">
+      <h2>Don't break the egg</h2>
+      <p>Muscle signals are mostly noise. EMGine cleans them up in four stages, live, and drives a prosthetic hand with what is left.</p>
+      <p>Hold to flex, let go to relax. Keep the grip in the white band for two seconds.</p>
+      <a href="https://github.com/JFrusher/EMGine">EMGine on GitHub</a>
+    </div>
+    <div class="play">
+      <canvas id="hand" role="img" aria-label="A cartoon hand around an egg, with the muscle signal above it"></canvas>
+      <button class="btn main" id="flex">Hold to flex</button>
+      <p class="say" id="hand-says" aria-live="polite">The egg is fine so far.</p>
+    </div>
+  </div>
+  <Real
+    title="The real EMGine"
+    problem="A muscle signal arrives buried in mains hum, drift and movement."
+    did="Four live filters with a scope on each, then a controller. One muscle closes the hand, the other opens it, and both together turn the wrist."
+    result="Anyone can drive it, with no electrodes needed. This is its grasp game, and eggs break there too."
+  >
+    <video src="/clips/emgine.mp4" width="880" height="580" preload="none" muted loop playsinline controls aria-label="EMGine on screen: a prosthetic hand picks up a ball, crushes an egg, then holds one without breaking it"></video>
+  </Real>
+</section>
+
+<script>
+  import { whenNear } from '../../shared/near';
+  whenNear('hand', () => import('./game'));
+</script>

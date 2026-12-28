@@ -1,0 +1,34 @@
+---
+import './style.css';
+import Real from '../../shared/Real.astro';
+import { Image } from 'astro:assets';
+import berth from '../../assets/port.png';
+---
+<section id="port" data-thread>
+  <div class="in">
+    <div class="txt">
+      <h2>Port Skylines</h2>
+      <p>A game where you design a container port, then watch every box move through it by crane, tractor, lorry and train.</p>
+      <p>Today you only get the crane. Load seven boxes. What hangs over goes in the sea.</p>
+      <a href="https://github.com/JFrusher/PortSkylines">Port Skylines on GitHub</a>
+    </div>
+    <div class="play">
+      <canvas id="crane" role="img" aria-label="Red, blue and yellow containers stacking on a ship"></canvas>
+      <button class="btn main" id="drop">Drop the box</button>
+      <p class="say" id="crane-says" aria-live="polite">Ship's in.</p>
+    </div>
+  </div>
+  <Real
+    title="The real port"
+    problem="One late ship or one buried box holds up everything behind it."
+    did="A simulation that moves each container as its own timed job. Build the same port twice and you get the same day twice."
+    result="The biggest port has six berths and 20,000 boxes, and when it jams you can see where. It's free, for Windows, and I'm still building it."
+  >
+    <Image src={berth} alt="Port Skylines: a ship under red cranes, with rows of stacked containers behind the quay" widths={[640, 1100, 1920]} sizes="(min-width: 860px) 100vw, 180vw" />
+  </Real>
+</section>
+
+<script>
+  import { whenNear } from '../../shared/near';
+  whenNear('crane', () => import('./game'));
+</script>

@@ -1,0 +1,14 @@
+@import '@fontsource/jost/latin-800.css';
+
+#port { --bg: #fff; --ink: #111; --line: #d8201f; }
+#port h2 { font: 800 clamp(46px, 7.4vw, 92px) / 0.86 Jost, sans-serif; letter-spacing: -0.03em; text-transform: lowercase; }
+#port canvas { border: 8px solid var(--ink); }
+
+/* Edge to edge, with the words on a dock below. */
+#port .real { max-width: none; margin-inline: calc(var(--gutter) * -1); border-block: 8px solid var(--ink); background: #f5c400; }
+#port .real img { height: clamp(300px, 46vw, 760px); object-fit: cover; object-position: 38% 50%; border-bottom: 8px solid var(--ink); }
+#port .story { padding: 28px var(--gutter) 34px; max-width: calc(1200px + var(--gutter) * 2); margin: auto; }
+#port .real h3 { font: 800 clamp(38px, 5vw, 64px) / 0.9 Jost, sans-serif; letter-spacing: -0.02em; text-transform: lowercase; }
+@media (min-width: 860px) {
+  #port .real dl { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+}

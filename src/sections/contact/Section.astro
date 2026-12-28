@@ -1,0 +1,44 @@
+---
+import './style.css';
+import { cv } from '../../content/cv';
+
+const TESTS = [
+  ['emgine', 'Egg'],
+  ['tumour', 'Tumour'],
+  ['satchel', 'Message'],
+  ['port', 'Boxes'],
+  ['knotwork', 'Guests'],
+  ['sonar', 'Ships'],
+  ['catheter', 'Catheter'],
+  ['rugby', 'Rugby'],
+];
+---
+<section class="blueprint" id="contact" data-thread>
+  <div class="in">
+    <div class="txt">
+      <h2>That's the drawing. Want the engineer?</h2>
+      <p>I'm happy to talk about medical devices, software, or why your port is jammed.</p>
+      <div class="row">
+        <a class="btn main" href={`mailto:${cv.email}`}>{cv.email}</a>
+        <a class="btn" href={cv.linkedin}>LinkedIn</a>
+        <a class="btn" href={cv.github}>GitHub</a>
+      </div>
+    </div>
+    <div class="sheet">
+      <div class="pad"><canvas data-sign role="img" aria-label="Your signature, if you signed"></canvas><span aria-hidden="true">still needs you to sign</span></div>
+      <ul class="tests" id="tests">
+        {TESTS.map(([id, name]) => <li><a href={`#${id}`} data-test={id}>{name}: not tested</a></li>)}
+      </ul>
+      <dl class="title-block">
+        <dt>Drawn by</dt>
+        <dd class="drawn">J. Frusher</dd>
+        <dt>Tested by</dt>
+        <dd class="drawn" id="verdict">You, once you've had a go</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<script>
+  import './stamps';
+</script>

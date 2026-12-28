@@ -1,0 +1,23 @@
+---
+import './style.css';
+---
+<section id="faith" data-thread>
+  <canvas id="glass" role="img" aria-label="A stained glass window with a golden cross, lit from behind by a slowly moving light"></canvas>
+  <div class="in">
+    <div class="txt">
+      <h2>Faith seeking understanding, with a compiler</h2>
+      <p>I'm a Christian, and I like to check my working. theos-engine is a compiler for theological arguments. You write the premises, and it tells you whether the conclusion follows.</p>
+      <p>Manna hides Scripture inside ordinary photos and voice memos. It fits in one 159 KB file and works offline.</p>
+      <div class="row">
+        <a class="btn main" href="https://jfrusher.github.io/theos-engine/">Try theos-engine</a>
+        <a class="btn" href="https://github.com/JFrusher/Manna">See Manna</a>
+      </div>
+    </div>
+    <div class="clear"></div>
+  </div>
+</section>
+
+<script>
+  import { whenNear } from '../../shared/near';
+  whenNear('glass', () => import('./window'));
+</script>

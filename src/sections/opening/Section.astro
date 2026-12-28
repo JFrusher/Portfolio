@@ -1,0 +1,27 @@
+---
+import './style.css';
+---
+<section class="blueprint" id="top" data-thread>
+  <div class="in">
+    <div class="txt">
+      <h1>Jacob Frusher</h1>
+      <p class="intro">I study mechanical and biomedical engineering, and I build working models of things. Muscles, tumours, ports, weddings.</p>
+      <dl class="title-block">
+        <dt>Drawn by</dt>
+        <dd class="drawn">J. Frusher</dd>
+        <dt>Checked by</dt>
+        <dd class="pad"><canvas data-sign role="img" aria-label="Optional: sign here with a finger or mouse"></canvas><span aria-hidden="true">sign here, any squiggle</span></dd>
+      </dl>
+      <div class="row" id="opening-actions">
+        <a class="btn main" id="kick-off" href="#emgine">Kick off</a>
+        <a class="btn" href="/cv">Just the CV</a>
+      </div>
+    </div>
+    <canvas id="ball" role="img" aria-label="Blueprint of a size 5 rugby ball, as seen by a loosehead (rarely)"></canvas>
+  </div>
+</section>
+
+<script>
+  import { start } from './ball';
+  start();
+</script>

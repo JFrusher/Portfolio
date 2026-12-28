@@ -1,0 +1,20 @@
+@import '@fontsource/bagel-fat-one/latin-400.css';
+
+#tumour { --bg: #f7a8c4; --ink: #1b1f5e; --line: #1b1f5e; }
+#tumour h2 { font: 400 clamp(42px, 6vw, 76px) / 0.95 'Bagel Fat One', sans-serif; }
+#tumour .cut { position: absolute; inset: -1px 0 auto; width: 100%; height: 56px; display: block; fill: #ff5a3c; }
+
+/* The dish runs off the edge of the page. */
+#tumour .real img { border-radius: 50%; }
+#tumour .real h3 { font-family: 'Bagel Fat One', sans-serif; font-size: clamp(36px, 5vw, 64px); }
+#tumour figcaption { font-size: 15px; margin-top: 14px; }
+@media (min-width: 860px) {
+  #tumour .real { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; }
+  #tumour .real figure { order: 2; }
+  #tumour .real img { width: 58vw; max-width: none; }
+  #tumour figcaption { max-width: 30rem; }
+}
+@media (max-width: 859px) {
+  #tumour .real img { width: 118vw; max-width: none; margin-left: 4vw; }
+  #tumour .story { margin-top: 28px; }
+}

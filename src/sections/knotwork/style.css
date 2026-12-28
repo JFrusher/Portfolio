@@ -1,0 +1,47 @@
+@import '@fontsource/sacramento/latin-400.css';
+
+#knotwork { --bg: #17493c; --ink: #fbe3e8; --line: #ffb3c4; }
+#knotwork h2 { font: 400 clamp(64px, 10vw, 120px) / 0.8 Sacramento, cursive; padding-top: 0.15em; }
+#knotwork .say { text-align: center; }
+
+.wishes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.wishes li { display: flex; gap: 10px; }
+.wishes svg { flex: none; width: 24px; height: 24px; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+.wishes li:not(.granted) .yes, .wishes .granted .no { display: none; }
+
+.table { position: relative; width: 100%; aspect-ratio: 1; }
+.table > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.table .bow { stroke: var(--line); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 2s; }
+.table.tied .bow { stroke-dashoffset: 0; opacity: 1; }
+
+.table button {
+  position: absolute;
+  width: 27%;
+  aspect-ratio: 0.94;
+  translate: -50% -50%;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: 600 15px/1.2 var(--body);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: left 0.5s, top 0.5s;
+}
+.table button svg { width: 78%; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.table button[aria-pressed='true'] { background: var(--line); color: var(--bg); border-radius: 50%; }
+
+/* A framed photograph with a menu card overlapping its corner. */
+#knotwork .real { max-width: 1040px; }
+#knotwork .real figure { border: 1px solid var(--line); padding: 10px; }
+#knotwork .real h3 { font: 400 clamp(44px, 5vw, 64px) / 0.9 Sacramento, cursive; }
+#knotwork .story { background: #fbe3e8; color: #17493c; padding: 26px 26px 30px; }
+@media (min-width: 860px) {
+  #knotwork .story { width: 24rem; margin: -110px -30px 0 auto; position: relative; }
+}
+@media (max-width: 859px) {
+  #knotwork .story { margin: -6px 14px 0; position: relative; }
+}

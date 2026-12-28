@@ -1,0 +1,3 @@
+.rugby { --bg: #1f6b35; --ink: #fff; --line: #fff; }
+.rugby h2 { font-family: var(--hand); }
+#rugby { cursor: crosshair; }
