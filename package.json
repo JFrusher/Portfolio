@@ -22,6 +22,7 @@
     "@fontsource/grenze-gotisch": "^6.0.1",
     "@fontsource/jost": "^6.0.0",
     "@fontsource/sacramento": "^6.0.0",
+    "@fontsource/stardos-stencil": "^6.0.0",
     "astro": "^7.5.3"
   },
   "devDependencies": {

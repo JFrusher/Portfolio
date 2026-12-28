@@ -1,0 +1,27 @@
+---
+import './style.css';
+---
+<section id="satchel" data-thread>
+  <div class="in">
+    <div class="txt">
+      <h2>Satchel</h2>
+      <div class="words">
+        <p>Some clinics have no signal, but ambulances and vans still drive past. Satchel cuts a critical message into 12 sealed pieces and lets them carry it. Any four pieces rebuild it at the hospital, and no driver can read a word.</p>
+        <p>So far it runs in an emulator, with no real patients. In 80 simulated runs, some of them under attack, no message was lost without the clinic being told.</p>
+        <a href="https://github.com/JFrusher/dtn-medical-mesh">Satchel on GitHub</a>
+      </div>
+    </div>
+    <div class="play">
+      <canvas id="mail" role="img" aria-label="A map with a clinic, a hospital and three roads between them. Vehicles drive past the clinic carrying numbered stamps."></canvas>
+      <div class="desk">
+        <button class="btn main" id="hand-over">Hand over a piece</button>
+        <p class="say" id="mail-says" aria-live="polite">Hand pieces to vehicles while they are inside the ring. Some will break down, so don't trust just one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { whenNear } from '../../shared/near';
+  whenNear('mail', () => import('./game'));
+</script>

@@ -23,7 +23,7 @@ async function show(page: Page, selector: string) {
 }
 
 test('fits the screen from top to bottom', async ({ page }) => {
-  for (const id of ['emgine', 'tumour', 'port', 'knotwork', 'workbench', 'faith', 'about', 'contact']) {
+  for (const id of ['emgine', 'tumour', 'satchel', 'port', 'knotwork', 'workbench', 'faith', 'about', 'contact']) {
     await page.locator(`#${id}`).scrollIntoViewIfNeeded();
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
@@ -56,6 +56,15 @@ test('a dose reaches the blood and a rush is toxic', async ({ page }) => {
   await expect(page.locator('#cells-say')).toContainText('Too much, too fast');
   await page.locator('#regrow').click();
   await expect(page.locator('#cells-say')).toContainText('Growing');
+});
+
+test('a passing vehicle takes a piece', async ({ page }) => {
+  await show(page, '#mail');
+  const says = page.locator('#mail-says');
+  await expect(async () => {
+    await page.locator('#hand-over').click();
+    await expect(says).toContainText('11 left to send', { timeout: 100 });
+  }).toPass({ timeout: 15_000 });
 });
 
 test('the crane drops a box', async ({ page }) => {

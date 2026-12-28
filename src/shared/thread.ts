@@ -30,12 +30,12 @@ const strands: Strand[] = [...document.querySelectorAll<HTMLElement>('section[da
   return { section, path, length: 0, reach: 0 };
 });
 
-/** Where the line runs down a section: between the columns, or along the edge of a phone. */
+/** Where the line runs down a section: between the columns, or along the edge when they are stacked. */
 function laneX(section: HTMLElement, index: number) {
-  if (innerWidth < WIDE) return index % 2 ? innerWidth - 9 : 9;
   const grid = section.querySelector('.in');
   if (!grid) throw new Error(`Section #${section.id} has no .in grid`);
   const [first, second] = [...grid.children].map((child) => child.getBoundingClientRect());
+  if (first.bottom <= second.top || second.bottom <= first.top) return index % 2 ? innerWidth - 9 : 9;
   if (first.left > second.left) return (second.right + first.left) / 2;
   return second.left - first.right > 160 ? second.left - 34 : (first.right + second.left) / 2;
 }
