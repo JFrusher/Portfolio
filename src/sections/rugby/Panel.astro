@@ -1,0 +1,15 @@
+---
+import './style.css';
+---
+<article class="panel rugby">
+  <h2>Phase Trace</h2>
+  <p>Draw a rugby move in one line, up the pitch. It works out the carries, passes and kicks from the shape alone.</p>
+  <canvas id="rugby" role="img" aria-label="A rugby pitch with a worked example: carry, pass, carry, pass, then a kick over the try line"></canvas>
+  <p class="say" id="rugby-says" aria-live="polite">Your ball, bottom of the pitch.</p>
+  <a href="https://github.com/JFrusher/phase-trace">Phase Trace on GitHub</a>
+</article>
+
+<script>
+  import { whenNear } from '../../shared/near';
+  whenNear('rugby', () => import('./game'));
+</script>

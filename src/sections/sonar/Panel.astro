@@ -1,0 +1,15 @@
+---
+import './style.css';
+---
+<article class="panel sonar">
+  <h2>Silent Solution</h2>
+  <p>A submarine game where you never see the sea, only the instruments. Three ships are hiding in this noise. Tap the faint lines.</p>
+  <canvas id="sonar" tabindex="0" role="application" aria-label="Sonar display. Left and right arrows move the cursor, Enter marks a contact."></canvas>
+  <p class="say" id="sonar-says" aria-live="polite">Listening.</p>
+  <a href="https://github.com/JFrusher/SilentSolution">Silent Solution on GitHub</a>
+</article>
+
+<script>
+  import { whenNear } from '../../shared/near';
+  whenNear('sonar', () => import('./game'));
+</script>

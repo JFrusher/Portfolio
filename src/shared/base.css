@@ -1,0 +1,82 @@
+@import '@fontsource-variable/hanken-grotesk/wght.css';
+@import '@fontsource/architects-daughter/latin-400.css';
+
+:root {
+  color-scheme: light;
+  --body: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --hand: 'Architects Daughter', cursive;
+  --gutter: clamp(20px, 4vw, 56px);
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 17px/1.55 var(--body); overflow-x: clip; background: #285a9b; }
+h1, h2, h3, p { margin: 0; }
+h2 { line-height: 1.02; text-wrap: balance; }
+a { color: inherit; text-underline-offset: 3px; }
+canvas { display: block; width: 100%; touch-action: pan-y; }
+
+/* Each section sets --bg, --ink and --line. */
+section { position: relative; padding: 150px var(--gutter) 110px; background: var(--bg); color: var(--ink); overflow: clip; }
+.in { position: relative; z-index: 1; max-width: 1200px; margin: auto; display: grid; gap: 36px clamp(36px, 8vw, 110px); align-items: center; }
+.txt { display: grid; gap: 18px; justify-items: start; max-width: 34rem; }
+.play { display: grid; gap: 14px; width: 100%; max-width: 520px; justify-self: center; justify-items: start; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+.say { width: 100%; min-height: 3.1em; font-weight: 600; }
+
+.btn {
+  font: 600 16px/1.2 var(--body);
+  min-height: 48px;
+  padding: 13px 20px;
+  border: 2px solid currentColor;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.btn.main { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+:focus-visible { outline: 3px solid var(--line); outline-offset: 3px; }
+
+.thread { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.thread path { fill: none; stroke: var(--line); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The blueprint sheet opens and closes the site. */
+.blueprint {
+  --bg: #285a9b;
+  --ink: #fff;
+  --line: #fff;
+  background:
+    repeating-linear-gradient(#ffffff12 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, #ffffff12 0 1px, transparent 1px 24px),
+    #285a9b;
+}
+.blueprint h1, .blueprint h2 { font-family: var(--hand); font-weight: 400; }
+.blueprint h2 { font-size: clamp(38px, 6vw, 64px); }
+.title-block { margin: 0; border: 2px solid #fff; display: grid; grid-template-columns: auto 1fr; width: min(100%, 420px); }
+.title-block > * { margin: 0; padding: 8px 12px; font-size: 15px; }
+.title-block > :nth-child(n + 3) { border-top: 1px solid #fff; }
+.title-block > dt { border-right: 1px solid #fff; }
+.title-block .drawn { font: 20px var(--hand); }
+.title-block .pad { padding: 0; position: relative; }
+.pad canvas { height: 84px; touch-action: none; cursor: crosshair; }
+.pad span { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; font: 18px var(--hand); }
+.pad.signed span { display: none; }
+
+@media (min-width: 860px) {
+  .in { grid-template-columns: 5fr 6fr; }
+  .in.flip { grid-template-columns: 6fr 5fr; }
+  .flip > .txt { order: 2; }
+}
+@media (max-width: 859px) {
+  section { padding-bottom: 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

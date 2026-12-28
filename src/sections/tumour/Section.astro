@@ -1,0 +1,27 @@
+---
+import './style.css';
+---
+<section id="tumour" data-thread>
+  <svg class="cut" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V20C1130 60 1080 8 1000 30S870 56 790 26 640 44 560 34 420 4 330 32 190 54 120 24 40 40 0 28Z"></path></svg>
+  <div class="in flip">
+    <div class="txt">
+      <h2>Shrink the tumour, spare the patient</h2>
+      <p>My dissertation joined two models. One follows a chemo drug, 5-FU, around the body. The other follows each tumour cell and how it reacts. It got 95% and best poster in my cohort.</p>
+      <p>This is a paper toy of the same idea. Time your doses so the red cells go and the green ones stay.</p>
+      <a href="https://github.com/JFrusher/PBPK-ABM-thesis">The real model on GitHub</a>
+    </div>
+    <div class="play">
+      <canvas id="cells" role="img" aria-label="Cut-paper cells: a red tumour growing among green healthy cells"></canvas>
+      <div class="row">
+        <button class="btn main" id="dose">Give a dose</button>
+        <button class="btn" id="regrow">Start again</button>
+      </div>
+      <p class="say" id="cells-say" aria-live="polite">Growing. Dose when you are ready.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { whenNear } from '../../shared/near';
+  whenNear('cells', () => import('./game'));
+</script>

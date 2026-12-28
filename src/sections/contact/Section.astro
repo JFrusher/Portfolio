@@ -1,0 +1,27 @@
+---
+import './style.css';
+import { cv } from '../../content/cv';
+---
+<section class="blueprint" id="contact" data-thread>
+  <div class="in">
+    <div class="txt">
+      <h2>That's the drawing. Want the engineer?</h2>
+      <p>I'm happy to talk about medical devices, software, or why your port is jammed.</p>
+      <div class="row">
+        <a class="btn main" href={`mailto:${cv.email}`}>{cv.email}</a>
+        <a class="btn" href={cv.linkedin}>LinkedIn</a>
+        <a class="btn" href={cv.github}>GitHub</a>
+      </div>
+    </div>
+    <dl class="title-block">
+      <dt>Title</dt>
+      <dd>Portfolio</dd>
+      <dt>Drawn by</dt>
+      <dd class="drawn">J. Frusher</dd>
+      <dt>Checked by</dt>
+      <dd class="pad"><canvas data-sign role="img" aria-label="Your signature, if you signed"></canvas><span aria-hidden="true">still needs you to sign</span></dd>
+      <dt>Scale</dt>
+      <dd>Not to scale</dd>
+    </dl>
+  </div>
+</section>

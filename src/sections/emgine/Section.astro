@@ -1,0 +1,23 @@
+---
+import './style.css';
+---
+<section id="emgine" data-thread>
+  <div class="in">
+    <div class="txt">
+      <h2>Don't break the egg</h2>
+      <p>Muscle signals are mostly noise. EMGine cleans them up in four stages, live, and drives a prosthetic hand with what is left.</p>
+      <p>Hold to flex, let go to relax. Keep the grip in the white band for two seconds.</p>
+      <a href="https://github.com/JFrusher/EMGine">EMGine on GitHub</a>
+    </div>
+    <div class="play">
+      <canvas id="hand" role="img" aria-label="A cartoon hand around an egg, with the muscle signal above it"></canvas>
+      <button class="btn main" id="flex">Hold to flex</button>
+      <p class="say" id="hand-says" aria-live="polite">The egg is fine so far.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { whenNear } from '../../shared/near';
+  whenNear('hand', () => import('./game'));
+</script>

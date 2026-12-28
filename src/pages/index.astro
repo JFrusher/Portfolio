@@ -1,0 +1,47 @@
+---
+import Page from '../layouts/Page.astro';
+import Opening from '../sections/opening/Section.astro';
+import Emgine from '../sections/emgine/Section.astro';
+import Tumour from '../sections/tumour/Section.astro';
+import Port from '../sections/port/Section.astro';
+import Knotwork from '../sections/knotwork/Section.astro';
+import Workbench from '../sections/workbench/Section.astro';
+import Faith from '../sections/faith/Section.astro';
+import About from '../sections/about/Section.astro';
+import Contact from '../sections/contact/Section.astro';
+---
+<Page
+  title="Jacob Frusher, engineer"
+  description="Mechanical and biomedical engineering student who builds working models of things: muscles, tumours, ports and weddings. Most of them are playable."
+>
+  <main>
+    <Opening />
+    <Emgine />
+    <Tumour />
+    <Port />
+    <Knotwork />
+    <Workbench />
+    <Faith />
+    <About />
+    <Contact />
+  </main>
+  <a class="btn cv-tab" id="cv-tab" href="/cv" hidden>Just the CV</a>
+</Page>
+
+<style>
+  .cv-tab { position: fixed; z-index: 5; right: 16px; bottom: 16px; background: #fff; color: #111; border-color: #111; }
+  .cv-tab[hidden] { display: none; }
+  @media (max-width: 859px) {
+    .cv-tab { min-height: 44px; padding: 8px 12px; font-size: 14px; right: 8px; bottom: 8px; }
+  }
+</style>
+
+<script>
+  import '../shared/thread';
+  import { byId } from '../shared/dom';
+
+  // The opening has its own CV button, so the tab only appears once that has gone.
+  new IntersectionObserver(([opening]) => {
+    byId('cv-tab').hidden = opening.isIntersecting;
+  }).observe(byId('opening-actions'));
+</script>

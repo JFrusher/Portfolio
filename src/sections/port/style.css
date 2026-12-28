@@ -1,0 +1,5 @@
+@import '@fontsource/jost/latin-800.css';
+
+#port { --bg: #fff; --ink: #111; --line: #d8201f; }
+#port h2 { font: 800 clamp(46px, 7.4vw, 92px) / 0.86 Jost, sans-serif; letter-spacing: -0.03em; text-transform: lowercase; }
+#port canvas { border: 8px solid var(--ink); }

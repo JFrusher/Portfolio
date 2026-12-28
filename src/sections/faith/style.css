@@ -1,0 +1,5 @@
+@import '@fontsource/grenze-gotisch/latin-600.css';
+
+#faith { --bg: #12101c; --ink: #fff; --line: #f6c545; }
+#faith h2 { font: 600 clamp(46px, 6.6vw, 84px) / 0.88 'Grenze Gotisch', serif; }
+#glass { max-width: 560px; margin: auto; }

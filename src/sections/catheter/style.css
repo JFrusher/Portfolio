@@ -1,0 +1,3 @@
+.catheter { --bg: #cfd3d6; --ink: #16191c; --line: #16191c; }
+.catheter h2 { font-weight: 400; }
+#catheter { cursor: ew-resize; }

@@ -1,0 +1,13 @@
+#about { --bg: #ffd23e; --ink: #161616; --line: #285a9b; }
+#about h2 { font-size: clamp(40px, 5.6vw, 68px); font-weight: 800; line-height: 0.98; }
+
+.collage { position: relative; aspect-ratio: 1; width: 100%; max-width: 540px; margin: auto; }
+.collage > * { position: absolute; }
+.collage .stripes { inset: 0 48% 55% 0; background: repeating-linear-gradient(90deg, #285a9b 0 28px, #fff 28px 56px); clip-path: polygon(0 8%, 92% 0, 100% 88%, 10% 100%); }
+.collage .patch { inset: 58% 0 0 46%; background: #ff5a3c; clip-path: polygon(6% 0, 100% 12%, 94% 100%, 0 90%); }
+.collage .dot { inset: 4% 2% 62% 66%; background: #17493c; clip-path: circle(48%); }
+.collage .paper { inset: 10% 16% 12% 14%; background: #fff; clip-path: polygon(2% 3%, 31% 0, 64% 4%, 98% 1%, 100% 38%, 96% 71%, 99% 98%, 60% 96%, 28% 100%, 0 97%, 4% 60%); display: grid; place-items: center; }
+.paper svg { width: 88%; }
+.shirt { fill: #285a9b; }
+.collar { fill: #ffd23e; }
+.number { fill: #fff; }
