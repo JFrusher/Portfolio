@@ -23,6 +23,17 @@ section { position: relative; padding: 150px var(--gutter) 110px; background: va
 .row { display: flex; flex-wrap: wrap; gap: 12px; }
 .say { width: 100%; min-height: 3.1em; font-weight: 600; }
 
+.txt > a:not(.btn), .words > a, .panel > a { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* The real project, after its toy. Each section lays this out its own way. */
+.real { position: relative; z-index: 1; max-width: 1200px; margin: clamp(56px, 9vw, 120px) auto 0; }
+.real figure { margin: 0; }
+.real video, .real img { display: block; width: 100%; height: auto; }
+.real h3 { font: inherit; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.05; text-wrap: balance; }
+.real dl { margin: 18px 0 0; display: grid; gap: 16px; }
+.real dt { font-weight: 700; }
+.real dd { margin: 0; }
+
 .btn {
   font: 600 16px/1.2 var(--body);
   min-height: 48px;

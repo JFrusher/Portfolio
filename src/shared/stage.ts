@@ -18,7 +18,7 @@ export interface Stage {
   /** Start moving even when the visitor asked for less motion, because they just acted. */
   wake(): void;
   /** Pointer position in the game's own units. */
-  at(event: MouseEvent): Point;
+  at(event: Pick<MouseEvent, 'clientX' | 'clientY'>): Point;
 }
 
 const entries: Entry[] = [];
@@ -70,7 +70,9 @@ export function createStage(id: string, width: number, height: number, draw: Dra
     wake,
     at(event) {
       const box = canvas.getBoundingClientRect();
-      return [((event.clientX - box.left) / box.width) * width, ((event.clientY - box.top) / box.height) * height];
+      // The same sum as object-fit: cover, which leaves an uncropped canvas as it is.
+      const scale = Math.max(box.width / width, box.height / height);
+      return [(event.clientX - box.left - box.width / 2) / scale + width / 2, (event.clientY - box.top - box.height / 2) / scale + height / 2];
     },
   };
 }

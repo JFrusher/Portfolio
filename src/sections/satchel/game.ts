@@ -1,5 +1,6 @@
 import { byId, sayer } from '../../shared/dom';
 import { clamp, ease, mix, TAU, type Point } from '../../shared/maths';
+import { record } from '../../shared/scores';
 import { createStage } from '../../shared/stage';
 import { advance, CLINIC, DAY_SECONDS, ENOUGH, handOver, HOSPITAL, inRange, isBroken, newMail, PIECES, RANGE, type Kind, type Vehicle } from './rules';
 
@@ -65,6 +66,7 @@ export function start() {
   function announce(outcome: string, vehicles: Vehicle[]) {
     if (mail.outcome !== outcome) {
       button.textContent = 'Write another message';
+      record('satchel', mail.outcome === 'opened' ? 'Message: opened' : 'Message: flagged', mail.outcome === 'opened');
       say(
         mail.outcome === 'opened'
           ? `Opened at the hospital. ${mail.arrived.length} pieces got there, and four were enough.`

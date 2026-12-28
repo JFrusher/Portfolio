@@ -1,1 +1,19 @@
-#contact .title-block { justify-self: center; }
+/* A drawing sheet: the visitor's own mark, stamped with how their tests went. */
+.sheet { width: 100%; max-width: 560px; justify-self: center; border: 2px solid #fff; background: #1f4a85; }
+.sheet .pad { position: relative; }
+.sheet .pad canvas { height: clamp(170px, 22vw, 250px); }
+.sheet .title-block { width: 100%; border-width: 2px 0 0; }
+
+.tests { list-style: none; margin: -26px 0 0; padding: 0 16px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; position: relative; pointer-events: none; }
+.tests a { pointer-events: auto; min-height: 48px; padding: 6px 8px; display: grid; place-items: center; text-align: center; border: 2px dashed #ffffff80; background: #1f4a85; font-size: 15px; line-height: 1.2; text-decoration: none; }
+.tests .stamped { --tilt: -3deg; border: 3px double #ffd23e; border-width: 5px; background: #1f4a85e6; color: #ffd23e; font: 700 17px/1.15 'Stardos Stencil', serif; rotate: var(--tilt); opacity: 0; scale: 1.9; }
+.tests li:nth-child(3n) .stamped { --tilt: 4deg; }
+.tests li:nth-child(4n + 1) .stamped { --tilt: 2deg; }
+.landed .stamped { opacity: 1; scale: 1; transition: scale 0.22s cubic-bezier(0.5, 0, 0.9, 0.5), opacity 0.1s; }
+.landed li:nth-child(2) .stamped { transition-delay: 0.12s; }
+.landed li:nth-child(3) .stamped { transition-delay: 0.24s; }
+.landed li:nth-child(4) .stamped { transition-delay: 0.36s; }
+.landed li:nth-child(5) .stamped { transition-delay: 0.48s; }
+.landed li:nth-child(6) .stamped { transition-delay: 0.6s; }
+.landed li:nth-child(7) .stamped { transition-delay: 0.72s; }
+.landed li:nth-child(8) .stamped { transition-delay: 0.84s; }

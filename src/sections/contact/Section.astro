@@ -1,6 +1,17 @@
 ---
 import './style.css';
 import { cv } from '../../content/cv';
+
+const TESTS = [
+  ['emgine', 'Egg'],
+  ['tumour', 'Tumour'],
+  ['satchel', 'Message'],
+  ['port', 'Boxes'],
+  ['knotwork', 'Guests'],
+  ['sonar', 'Ships'],
+  ['catheter', 'Catheter'],
+  ['rugby', 'Rugby'],
+];
 ---
 <section class="blueprint" id="contact" data-thread>
   <div class="in">
@@ -13,15 +24,21 @@ import { cv } from '../../content/cv';
         <a class="btn" href={cv.github}>GitHub</a>
       </div>
     </div>
-    <dl class="title-block">
-      <dt>Title</dt>
-      <dd>Portfolio</dd>
-      <dt>Drawn by</dt>
-      <dd class="drawn">J. Frusher</dd>
-      <dt>Checked by</dt>
-      <dd class="pad"><canvas data-sign role="img" aria-label="Your signature, if you signed"></canvas><span aria-hidden="true">still needs you to sign</span></dd>
-      <dt>Scale</dt>
-      <dd>Not to scale</dd>
-    </dl>
+    <div class="sheet">
+      <div class="pad"><canvas data-sign role="img" aria-label="Your signature, if you signed"></canvas><span aria-hidden="true">still needs you to sign</span></div>
+      <ul class="tests" id="tests">
+        {TESTS.map(([id, name]) => <li><a href={`#${id}`} data-test={id}>{name}: not tested</a></li>)}
+      </ul>
+      <dl class="title-block">
+        <dt>Drawn by</dt>
+        <dd class="drawn">J. Frusher</dd>
+        <dt>Tested by</dt>
+        <dd class="drawn" id="verdict">You, once you've had a go</dd>
+      </dl>
+    </div>
   </div>
 </section>
+
+<script>
+  import './stamps';
+</script>

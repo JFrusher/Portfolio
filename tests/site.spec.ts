@@ -114,6 +114,50 @@ test('the rugby pitch reads a drawn move', async ({ page }) => {
   for (const corner of [at(0.3, 0.67), at(0.6, 0.72), at(0.55, 0.1)]) await page.mouse.move(...corner, { steps: 14 });
   await page.mouse.up();
   await expect(page.locator('#rugby-says')).toHaveText('1 carry, 1 pass, 1 kick. And over the line. Try!');
+  await expect(page.locator('#tests [data-test=rugby]')).toHaveText('Rugby: try scored');
+  await expect(page.locator('#verdict')).toHaveText('You, 1 of 8 so far');
+});
+
+async function swipeUp(page: Page, x: number, y: number) {
+  const session = await page.context().newCDPSession(page);
+  const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', ...touchPoints: { x: number; y: number }[]) =>
+    session.send('Input.dispatchTouchEvent', { type, touchPoints });
+  await touch('touchStart', { x, y });
+  for (let i = 1; i <= 10; i++) await touch('touchMove', { x, y: y - 20 * i });
+  await touch('touchEnd');
+}
+
+test('a swipe over the rugby pitch still scrolls the page', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'needs a touch screen');
+  const box = await show(page, '#rugby');
+  const before = await page.evaluate(() => scrollY);
+  await swipeUp(page, box.x + box.width * 0.7, box.y + box.height * 0.7);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before + 100);
+});
+
+test('a swipe from the ball draws and holds the page still', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'needs a touch screen');
+  const box = await show(page, '#rugby');
+  const before = await page.evaluate(() => scrollY);
+  await swipeUp(page, box.x + box.width * 0.25, box.y + box.height * 0.875);
+  await expect(page.locator('#rugby-says')).toContainText('1 kick');
+  expect(await page.evaluate(() => scrollY)).toBe(before);
+});
+
+test('kicking off takes the ball and the visitor to the first game', async ({ page }) => {
+  await page.locator('#kick-off').click();
+  await expect(page.locator('#top')).toHaveClass(/kicked/);
+  await expect(page).toHaveURL(/#emgine$/);
+  await expect(page.locator('#emgine')).toBeInViewport({ ratio: 0.3 });
+  await expect(page.locator('#top')).not.toHaveClass(/kicked/);
+});
+
+test('the real project clips play when they are on screen', async ({ page }) => {
+  for (const id of ['emgine', 'satchel', 'knotwork']) {
+    const clip = page.locator(`#${id} video`);
+    await clip.evaluate((video) => video.scrollIntoView({ block: 'center' }));
+    await expect.poll(() => clip.evaluate((video: HTMLVideoElement) => video.error?.message ?? video.currentTime > 0)).toBe(true);
+  }
 });
 
 test('the CV is one tap away and stands alone', async ({ page }) => {

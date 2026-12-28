@@ -1,5 +1,6 @@
 import { byId, sayer } from '../../shared/dom';
 import { clamp, mix, TAU, type Point } from '../../shared/maths';
+import { record } from '../../shared/scores';
 import { createStage } from '../../shared/stage';
 import { describe, GREEN, newGrip, squeeze, TOUCH } from './rules';
 
@@ -34,6 +35,7 @@ export function start() {
     const before = grip.egg;
     grip = squeeze(grip, flexing, dt);
     if (before === 'whole' && grip.egg === 'broken') shake = 1;
+    if (before !== grip.egg && grip.egg !== 'whole') record('emgine', grip.egg === 'held' ? 'Egg: intact' : 'Egg: scrambled', grip.egg === 'held');
     say(describe(grip));
     sample(dt, time);
     shake *= 0.9;

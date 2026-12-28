@@ -1,5 +1,6 @@
 import { byId, sayer } from '../../shared/dom';
 import { TAU, type Point } from '../../shared/maths';
+import { record } from '../../shared/scores';
 import { createStage } from '../../shared/stage';
 import { Tumour, type Cell, type Kind } from './rules';
 
@@ -8,6 +9,8 @@ const COLOURS: Record<Kind, [string, string]> = { tumour: ['#e0173f', '#c40d55']
 const NAVY = '#1b1f5e';
 const CHART_POINTS = 520;
 const SAY_EVERY_SECONDS = 1;
+
+const STAMPS = { cured: 'Tumour: gone', toxic: 'Tumour: overdosed', grown: 'Tumour: still here' };
 
 function summary(model: Tumour) {
   const healthy = model.count('healthy');
@@ -38,6 +41,7 @@ export function start() {
       sinceSaid = 0;
       say(summary(model));
     }
+    if (wasRunning && model.outcome !== 'running') record('tumour', STAMPS[model.outcome], model.outcome === 'cured');
 
     g.fillStyle = '#fbe9a9';
     g.beginPath();

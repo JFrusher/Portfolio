@@ -1,5 +1,6 @@
 import { byId, sayer } from '../../shared/dom';
 import { TAU } from '../../shared/maths';
+import { record } from '../../shared/scores';
 import { FIRST_SEATS, granted, swap, WISHES, type Guest } from './rules';
 
 export function start() {
@@ -25,6 +26,7 @@ export function start() {
     });
     const tied = WISHES.every((wish) => granted(wish, seats));
     table.classList.toggle('tied', tied);
+    if (tied) record('knotwork', 'Guests: all happy', true);
     if (picked) say(`Now tap who ${picked} should swap with.`);
     else say(tied ? 'Everyone is happy. That never happens.' : 'Tap two people to swap them.');
   }

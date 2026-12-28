@@ -87,13 +87,20 @@ function weave() {
   pull();
 }
 
+const drawnShare = ({ section, reach }: Strand) =>
+  calm.matches ? 1 : clamp(((innerHeight * 0.72 - section.getBoundingClientRect().top) / reach) * 1.15);
+
 /** Draw as much of each strand as the visitor has scrolled to. */
 function pull() {
-  for (const { section, path, length, reach } of strands) {
-    const { top } = section.getBoundingClientRect();
-    const drawn = calm.matches ? 1 : clamp(((innerHeight * 0.72 - top) / reach) * 1.15);
-    path.style.strokeDashoffset = String(length * (1 - drawn));
-  }
+  for (const strand of strands) strand.path.style.strokeDashoffset = String(strand.length * (1 - drawnShare(strand)));
+}
+
+/** Where the drawn line ends right now, in window coordinates. */
+export function tip(): Point {
+  const strand = strands.findLast((each) => drawnShare(each) > 0) ?? strands[0];
+  const { x, y } = strand.path.getPointAtLength(strand.length * drawnShare(strand));
+  const { left, top } = strand.section.getBoundingClientRect();
+  return [left + x, top + y];
 }
 
 addEventListener('scroll', pull, { passive: true });

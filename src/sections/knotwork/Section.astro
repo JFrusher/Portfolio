@@ -1,5 +1,6 @@
 ---
 import './style.css';
+import Real from '../../shared/Real.astro';
 import { FACES } from './faces';
 import { GUESTS, WISHES } from './rules';
 ---
@@ -34,6 +35,14 @@ import { GUESTS, WISHES } from './rules';
       <p class="say" id="table-says" aria-live="polite">Tap two people to swap them.</p>
     </div>
   </div>
+  <Real
+    title="The real Knotwork"
+    problem="It started with a seating plan in Excel, which was painful."
+    did="Eleven tools that share one guest list. Move someone to another table and their place card changes too."
+    result="It's live, free and open source."
+  >
+    <video src="/clips/knotwork.mp4" width="960" height="600" preload="none" muted loop playsinline controls aria-label="Knotwork on screen: a guest is found, dragged to a table, and their printed place card shows the new table"></video>
+  </Real>
 </section>
 
 <script>

@@ -1,6 +1,7 @@
-import { calm } from '../../shared/dom';
+import { byId, calm } from '../../shared/dom';
 import { clamp, mix, TAU, type Point } from '../../shared/maths';
 import { createStage } from '../../shared/stage';
+import { kick } from './kick';
 
 const LONG = 200;
 const SHORT = 132;
@@ -10,6 +11,8 @@ const LENGTH_MM = 290;
 const DRAW_SECONDS = 1.8;
 const REST_YAW = 0.25;
 const REST_SPIN = 0.35;
+/** Less movement than this between press and release is a kick, not a spin. */
+const TAP = 6;
 
 export function start() {
   let roll = 0.5;
@@ -17,6 +20,7 @@ export function start() {
   let spin = REST_SPIN;
   let turn = 0;
   let grabbed: Point | null = null;
+  let flying = false;
   let drawn = calm.matches ? 1 : 0;
 
   const { canvas } = createStage('ball', 600, 520, (g, dt) => {
@@ -44,12 +48,15 @@ export function start() {
       g.stroke();
     };
 
-    g.strokeStyle = g.fillStyle = '#fff';
+    // Off the page it is a real ball, so it has to show up on any colour.
+    g.strokeStyle = flying ? '#16325c' : '#fff';
+    g.fillStyle = '#fff';
     g.lineCap = 'round';
     const half = Math.hypot(LONG * cos, SHORT * sin);
-    g.lineWidth = 3;
+    g.lineWidth = flying ? 12 : 3;
     g.beginPath();
     g.ellipse(CX, CY, half, SHORT, 0, -Math.PI / 2, -Math.PI / 2 + TAU * drawn);
+    if (flying) g.fill();
     g.stroke();
 
     for (let seam = 0; seam < 4; seam++) {
@@ -57,7 +64,7 @@ export function start() {
         const a = skin((i / 48) * Math.PI, (seam * TAU) / 4);
         const b = skin(((i + 1) / 48) * Math.PI, (seam * TAU) / 4);
         g.globalAlpha = a.front ? 1 : 0.22;
-        g.lineWidth = a.front ? 2.2 : 1.2;
+        g.lineWidth = (a.front ? 2.2 : 1.2) * (flying ? 3 : 1);
         line(a.x, a.y, b.x, b.y);
       }
     }
@@ -68,6 +75,9 @@ export function start() {
       g.globalAlpha = (a.front ? 1 : 0.2) * drawn;
       line(a.x, a.y, b.x, b.y);
     }
+
+    g.globalAlpha = 1;
+    if (flying) return;
 
     // The dimension follows the ball as it turns.
     g.globalAlpha = clamp(drawn * 3 - 2);
@@ -90,7 +100,25 @@ export function start() {
     g.globalAlpha = 1;
   });
 
+  let pressed: Point = [0, 0];
+  const boot = () => {
+    if (flying) return;
+    flying = true;
+    kick(canvas, byId('emgine'), () => {
+      flying = false;
+    });
+  };
+  byId('kick-off').addEventListener('click', (event) => {
+    if (calm.matches) return;
+    event.preventDefault();
+    boot();
+  });
+  canvas.addEventListener('click', (event) => {
+    if (!calm.matches && Math.hypot(event.clientX - pressed[0], event.clientY - pressed[1]) < TAP) boot();
+  });
+
   canvas.addEventListener('pointerdown', (event) => {
+    pressed = [event.clientX, event.clientY];
     grabbed = [event.clientX, event.clientY];
     canvas.setPointerCapture(event.pointerId);
   });

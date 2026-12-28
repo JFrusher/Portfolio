@@ -1,4 +1,5 @@
 import { byId, sayer } from '../../shared/dom';
+import { record } from '../../shared/scores';
 import { createStage } from '../../shared/stage';
 import { FULL_LOAD, land, type Span } from './rules';
 
@@ -44,6 +45,7 @@ export function start() {
     if (!result) {
       offcuts.push(box);
       hanging = null;
+      record('port', `Boxes loaded: ${loaded()} of ${FULL_LOAD}`, false);
       say(`In the sea. You loaded ${loaded()}. Press the button for another ship.`);
       return;
     }
@@ -51,6 +53,7 @@ export function start() {
     stack.push({ ...result.kept, y, colour: box.colour });
     if (loaded() === FULL_LOAD) {
       hanging = null;
+      record('port', `Boxes loaded: ${FULL_LOAD} of ${FULL_LOAD}`, true);
       say('Seven aboard. The port manager may smile today. Press again for another ship.');
       return;
     }

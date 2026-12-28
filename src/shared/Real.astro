@@ -1,0 +1,36 @@
+---
+/** The actual project, shown after its toy: a picture in the slot, then the story in three lines. */
+interface Props {
+  title: string;
+  problem: string;
+  did: string;
+  result: string;
+}
+const { title, problem, did, result } = Astro.props;
+---
+<div class="real">
+  <figure><slot /></figure>
+  <div class="story">
+    <h3>{title}</h3>
+    <dl>
+      <div><dt>The problem</dt><dd>{problem}</dd></div>
+      <div><dt>What I made</dt><dd>{did}</dd></div>
+      <div><dt>How it went</dt><dd>{result}</dd></div>
+    </dl>
+  </div>
+</div>
+
+<script>
+  import { calm } from './dom';
+
+  // Clips play only on screen. A phone may refuse to autoplay, and then the controls are there.
+  const observer = new IntersectionObserver((changes) => {
+    for (const { target, isIntersecting } of changes) {
+      const clip = target as HTMLVideoElement;
+      if (!isIntersecting) clip.pause();
+      else if (calm.matches) clip.preload = 'metadata';
+      else clip.play().catch(() => {});
+    }
+  }, { threshold: 0.4 });
+  for (const clip of document.querySelectorAll('.real video')) observer.observe(clip);
+</script>

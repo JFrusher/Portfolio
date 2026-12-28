@@ -46,11 +46,12 @@ export function readMove(line: Point[]): Leg[] {
 
 const PLURAL: Record<Action, string> = { carry: 'carries', pass: 'passes', kick: 'kicks' };
 
+export const isTry = (legs: Leg[]) => legs[legs.length - 1].points.slice(-1)[0][1] < TRY_LINE;
+
 export function commentary(legs: Leg[]): string {
   const counts = (['carry', 'pass', 'kick'] as const).map((action) => {
     const n = legs.filter((leg) => leg.action === action).length;
     return `${n} ${n === 1 ? action : PLURAL[action]}`;
   });
-  const lastPoint = legs[legs.length - 1].points.slice(-1)[0];
-  return `${counts.join(', ')}.${lastPoint[1] < TRY_LINE ? ' And over the line. Try!' : ''}`;
+  return `${counts.join(', ')}.${isTry(legs) ? ' And over the line. Try!' : ''}`;
 }

@@ -1,5 +1,6 @@
 import { sayer } from '../../shared/dom';
 import { clamp } from '../../shared/maths';
+import { record } from '../../shared/scores';
 import { createStage } from '../../shared/stage';
 import { bearing, contactAt, fleet, WIDTH } from './rules';
 
@@ -69,6 +70,7 @@ export function start() {
     if (!ship) return say('Nothing there. Probably whales.');
     ship.found = true;
     const hidden = ships.filter(({ found }) => !found).length;
+    record('sonar', `Ships found: ${ships.length - hidden} of ${ships.length}`, true);
     say(hidden ? `Contact, bearing ${String(Math.round(x)).padStart(3, '0')}. ${hidden} left.` : 'All three found. They still have no idea you are here.');
   }
 

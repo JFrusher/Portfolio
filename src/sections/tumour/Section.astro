@@ -1,12 +1,15 @@
 ---
 import './style.css';
+import Real from '../../shared/Real.astro';
+import { Image } from 'astro:assets';
+import tissue from '../../assets/tumour.png';
 ---
 <section id="tumour" data-thread>
   <svg class="cut" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V20C1130 60 1080 8 1000 30S870 56 790 26 640 44 560 34 420 4 330 32 190 54 120 24 40 40 0 28Z"></path></svg>
   <div class="in flip">
     <div class="txt">
       <h2>Shrink the tumour, spare the patient</h2>
-      <p>My dissertation joined two models. One follows a chemo drug, 5-FU, around the body. The other follows each tumour cell and how it reacts. It got 95% and best poster in my cohort.</p>
+      <p>My dissertation joined two models. One follows a chemo drug, 5-FU, around the body. The other follows each tumour cell and how it reacts.</p>
       <p>This is a paper toy of the same idea. Time your doses so the red cells go and the green ones stay.</p>
       <a href="https://github.com/JFrusher/PBPK-ABM-thesis">The real model on GitHub</a>
     </div>
@@ -19,6 +22,15 @@ import './style.css';
       <p class="say" id="cells-say" aria-live="polite">Growing. Dose when you are ready.</p>
     </div>
   </div>
+  <Real
+    title="The real one starts with 49,929 cells"
+    problem="A dose has to be strong enough for the tumour and gentle enough for everything else."
+    did="A MATLAB model of the drug in the body feeds a C++ model where every cell lives, divides or dies on its own. I ran the drug side 10,000 times to see what matters most."
+    result="95%, and best poster in my cohort."
+  >
+    <Image src={tissue} alt="Tens of thousands of coloured dots in a disc: a pink and red tumour in the middle, ringed by yellow, blue and green cells" widths={[480, 800, 1200]} quality={45} sizes="(min-width: 860px) 60vw, 115vw" />
+    <figcaption>Drawn from the model's own starting file. Pink, red and navy are tumour. Green and blue are immune cells, and yellow is the tissue around them.</figcaption>
+  </Real>
 </section>
 
 <script>

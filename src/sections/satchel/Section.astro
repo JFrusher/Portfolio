@@ -1,5 +1,6 @@
 ---
 import './style.css';
+import Real from '../../shared/Real.astro';
 ---
 <section id="satchel" data-thread>
   <div class="in">
@@ -7,7 +8,6 @@ import './style.css';
       <h2>Satchel</h2>
       <div class="words">
         <p>Some clinics have no signal, but ambulances and vans still drive past. Satchel cuts a critical message into 12 sealed pieces and lets them carry it. Any four pieces rebuild it at the hospital, and no driver can read a word.</p>
-        <p>So far it runs in an emulator, with no real patients. In 80 simulated runs, some of them under attack, no message was lost without the clinic being told.</p>
         <a href="https://github.com/JFrusher/dtn-medical-mesh">Satchel on GitHub</a>
       </div>
     </div>
@@ -19,6 +19,14 @@ import './style.css';
       </div>
     </div>
   </div>
+  <Real
+    title="The real Satchel"
+    problem="A clinic with no signal can't send a referral, and a message that vanishes quietly is worse than none."
+    did="A network of laptops and passing vehicles that swap sealed pieces whenever they meet. Every handover is signed, so you can follow a message the whole way."
+    result="In 80 simulated runs, some under attack, no message was lost without the clinic being told. It has only run in an emulator, with no real patients."
+  >
+    <video src="/clips/satchel.mp4" width="960" height="570" preload="none" muted loop playsinline controls aria-label="Satchel on screen: a map of clinics around a hospital with vehicles carrying messages between them"></video>
+  </Real>
 </section>
 
 <script>
